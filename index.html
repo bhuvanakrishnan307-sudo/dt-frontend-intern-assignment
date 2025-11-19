@@ -1,0 +1,123 @@
+
+
+<!-- ========== index.html ========== -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DT — Frontend Intern Assignment (Upgraded)</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Frontend intern assignment: responsive page, dynamic elements driven by JSON, accessibility-minded." />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-grid">
+      <a class="brand" href="#">DeepThought</a>
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#features">Why</a></li>
+          <li><a href="#campaigns">Campaigns</a></li>
+          <li><a href="#submit">Submit</a></li>
+        </ul>
+      </nav>
+      <button id="mobileNavBtn" class="mobile-nav-btn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+    <div id="mobileNav" class="mobile-nav" hidden></div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Translate design into code. Ship clarity.</h1>
+          <p class="lead">A small, responsive task: build a page from a Figma-like design and power it with dynamic JSON-driven elements. Clean, accessible, and production-ready.</p>
+          <div class="cta-row">
+            <button id="auditBtn" class="btn btn-primary" aria-live="polite">Quick Audit</button>
+            <a class="btn btn-ghost" href="#submit">How to Submit</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-hidden="true">
+          <div class="preview">
+            <h3>Sample Campaign</h3>
+            <p class="meta">Persona: <strong>CTO</strong> — Industry: <strong>D2C</strong></p>
+            <div class="stats">
+              <div><span class="stat">28%</span><small>Open</small></div>
+              <div><span class="stat">3%</span><small>SQL</small></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="container features">
+      <h2>Why this test matters</h2>
+      <p class="muted">We assess three things: documentation comprehension, aesthetic sense, and execution of logic.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Design</h3>
+          <p>Faithfully convert Figma visuals to responsive HTML/CSS.</p>
+        </article>
+        <article class="card">
+          <h3>Logic</h3>
+          <p>Use JSON to render dynamic content and drive interactions.</p>
+        </article>
+        <article class="card">
+          <h3>Delivery</h3>
+          <p>Structure a clean repo, ready for GitHub and review.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="campaigns" class="container campaigns">
+      <header class="panel-head">
+        <h2>Campaigns</h2>
+        <div class="filters" role="region" aria-label="Campaign filters">
+          <label class="filter">
+            Persona
+            <select id="personaFilter" aria-label="Filter by persona"><option value="all">All</option></select>
+          </label>
+          <label class="filter">
+            Industry
+            <select id="industryFilter" aria-label="Filter by industry"><option value="all">All</option></select>
+          </label>
+          <label class="filter search">
+            <span class="sr-only">Search campaigns</span>
+            <input id="searchInput" type="search" placeholder="Search subject or summary" aria-label="Search campaigns" />
+          </label>
+        </div>
+      </header>
+
+      <div id="campaignList" class="campaign-list" aria-live="polite"></div>
+    </section>
+
+    <section id="submit" class="container submit">
+      <h2>Submission</h2>
+      <p>Push these files to a public GitHub repo and paste the link in the Google Form.</p>
+      <ol>
+        <li>Include: <code>index.html</code>, <code>css/styles.css</code>, <code>js/script.js</code>.</li>
+        <li>Submit the GitHub link on the <a href="https://forms.gle/GCCjJDtZrnxmakLd6" target="_blank" rel="noopener">DT Submission Form</a>.</li>
+      </ol>
+      <p class="muted">After submitting, copy the WhatsApp group link that appears and save it.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>DT • DeepTech Frontend Intern Test — Responsive, accessible, and modular vanilla JS.</small>
+    </div>
+  </footer>
+
+  <!-- Accessible modal (hidden) -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <button id="modalClose" class="modal-close" aria-label="Close dialog">✕</button>
+      <h3 id="modalTitle">Modal title</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
